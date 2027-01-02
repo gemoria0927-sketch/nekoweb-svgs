@@ -266,187 +266,111 @@
     </div>
   </main>
 
-  <script>
-    const STORAGE_KEY = "nekoweb_svg_gutenberg_album_v1";
+<!-- Add these buttons inside your .header-right div -->
+<button class="btn" onclick="configureGitHub()">GitHub Settings</button>
+<button class="btn btn-primary" id="publishBtn" onclick="publishToGitHub()">Publish Live to Nekoweb</button>
 
-    const DEFAULT_SVG = `<svg xmlns="http://w3.org" viewBox="0 0 1000 230" width="100%" height="auto" style="display:block;max-width:1000px;margin:0 auto;overflow:visible;" role="img" aria-label="Jirai Kei Pink Plaid and Lace Bottom Border">
-  <defs>
-    <pattern id="jkPlaidGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <rect width="24" height="24" fill="#fac6d2"></rect>
-      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-opacity="0.58"></path>
-      <rect x="0" y="0" width="3.5" height="3.5" fill="#ffffff" fill-opacity="0.35"></rect>
-    </pattern>
-    <pattern id="jkPolkaGrid" width="40" height="30" patternUnits="userSpaceOnUse">
-      <rect width="40" height="30" fill="#fce4ec"></rect>
-      <circle cx="10" cy="8" r="3.4" fill="#4a1c24"></circle>
-      <circle cx="30" cy="22" r="3.4" fill="#4a1c24"></circle>
-    </pattern>
-    <pattern id="jkHorizontalLace" width="20" height="18" patternUnits="userSpaceOnUse">
-      <path d="M 0 18 L 0 9 A 5 5 0 0 1 10 9 A 5 5 0 0 1 20 9 L 20 18 Z" fill="#ffffff" stroke="#a6636e" stroke-width="1.4"></path>
-      <circle cx="5" cy="11" r="1.4" fill="#f7b2c4"></circle>
-      <circle cx="15" cy="11" r="1.4" fill="#f7b2c4"></circle>
-    </pattern>
-    <filter id="jkSoftShadow" x="-5%" y="-15%" width="110%" height="130%">
-      <feDropShadow dx="0" dy="-3" stdDeviation="3" flood-color="#7a3b46" flood-opacity="0.25"></feDropShadow>
-    </filter>
-    <g id="jkInvertedBow">
-      <path d="M -28 -6 L -34 -34 Q -20 -44 -4 -36 L 0 -30 L 4 -36 Q 20 -44 34 -34 L 28 -6 Q 52 2 44 26 Q 32 36 8 28 L -8 28 Q -32 36 -44 26 Q -52 2 -28 -6 Z" fill="#ffffff" stroke="#a6636e" stroke-width="2" stroke-linejoin="round"></path>
-      <path d="M -4 -10 L -26 -10 L -31 -33 Q -18 -40 -4 -33 Z" fill="#ffc8d6" stroke="#b57b84" stroke-width="1.6" stroke-linejoin="round"></path>
-      <path d="M 4 -10 L 26 -10 L 31 -33 Q 18 -40 4 -33 Z" fill="#ffc8d6" stroke="#b57b84" stroke-width="1.6" stroke-linejoin="round"></path>
-      <path d="M -6 0 C -36 -10, -48 16, -36 26 C -26 34, -10 26, -6 18 Z" fill="#f9b8c9" stroke="#b57b84" stroke-width="1.6"></path>
-      <path d="M 6 0 C 36 -10, 48 16, 36 26 C 26 34, 10 26, 6 18 Z" fill="#f9b8c9" stroke="#b57b84" stroke-width="1.6"></path>
-      <rect x="-10" y="-2" width="20" height="26" rx="7" fill="#f7aec1" stroke="#b57b84" stroke-width="1.6"></rect>
-    </g>
-    <g id="jkArchSwag">
-      <path d="M -135 65 A 135 92 0 0 1 135 65 Z" fill="#ffffff" stroke="#9e5f6a" stroke-width="2.5"></path>
-      <path d="M -112 65 A 112 72 0 0 1 112 65 Z" fill="#ffd8e2" stroke="#ffffff" stroke-width="4" stroke-dasharray="10 6"></path>
-      <path d="M -88 65 A 88 52 0 0 1 88 65 Z" fill="#ffe7ee"></path>
-    </g>
-  </defs>
-  <g filter="url(#jkSoftShadow)">
-    <path d="M -10 20 L -10 185 L 260 185 Q 170 25 -10 20 Z" fill="url(#jkPlaidGrid)" stroke="#9e5f6a" stroke-width="4"></path>
-    <path d="M -10 27 Q 164 32 252 185" fill="none" stroke="#ffffff" stroke-width="5"></path>
-    <path d="M 1010 10 L 1010 185 L 730 185 Q 825 18 1010 10 Z" fill="url(#jkPlaidGrid)" stroke="#9e5f6a" stroke-width="4"></path>
-    <path d="M 1010 17 Q 831 25 738 185" fill="none" stroke="#ffffff" stroke-width="5"></path>
-  </g>
-  <g filter="url(#jkSoftShadow)">
-    <use href="#jkArchSwag" x="-20" y="118"></use>
-    <use href="#jkArchSwag" x="235" y="118"></use>
-    <use href="#jkArchSwag" x="500" y="118"></use>
-    <use href="#jkArchSwag" x="765" y="118"></use>
-    <use href="#jkArchSwag" x="1020" y="118"></use>
-  </g>
-  <g transform="translate(500, 118)" filter="url(#jkSoftShadow)">
-    <path d="M 0 46 C -54 10, -68 -36, -34 -54 C -16 -63, 0 -46, 0 -36 C 0 -46, 16 -63, 34 -54 C 68 -36, 54 10, 0 46 Z" fill="#ffffff" stroke="#9e5f6a" stroke-width="3.5"></path>
-    <path d="M 0 34 C -42 4, -52 -30, -26 -44 C -12 -51, 0 -38, 0 -29 C 0 -38, 12 -51, 26 -44 C 52 -30, 42 4, 0 34 Z" fill="#f7b2c4" stroke="#7a3b46" stroke-width="2.5"></path>
-    <path d="M 22 40 C -4 20, -10 -2, 6 -10 C 14 -14, 22 -6, 22 0 C 22 -6, 30 -14, 38 -10 C 54 -2, 48 20, 22 40 Z" fill="#9e5f6a" stroke="#ffffff" stroke-width="2.2"></path>
-    <rect x="-28" y="-34" width="7" height="7" rx="1.5" fill="#ffffff"></rect>
-    <rect x="-19" y="-38" width="4" height="4" rx="1" fill="#ffffff"></rect>
-  </g>
-  <rect x="0" y="176" width="1000" height="18" fill="url(#jkHorizontalLace)"></rect>
-  <line x1="0" y1="194" x2="1000" y2="194" stroke="#9e5f6a" stroke-width="3"></line>
-  <use href="#jkInvertedBow" x="92" y="162" filter="url(#jkSoftShadow)"></use>
-  <use href="#jkInvertedBow" x="908" y="162" filter="url(#jkSoftShadow)"></use>
-  <rect x="0" y="195" width="1000" height="35" fill="url(#jkPolkaGrid)"></rect>
-  <line x1="0" y1="229" x2="1000" y2="229" stroke="#b57b84" stroke-width="2"></line>
-</svg>`;
+<script>
+  const STORAGE_KEY = "nekoweb_svg_gutenberg_album_v1";
+  const GH_CONFIG_KEY = "nekoweb_gh_config_v1";
 
-    let state = {
-      title: "Vector & SVG Repository",
-      blocks: [
-        { id: crypto.randomUUID(), label: "Jirai Kei Pink Plaid & Lace Border", code: DEFAULT_SVG, mode: "preview" }
-      ]
+  let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+    title: "Agentic Vector & SVG Sandbox",
+    blocks: []
+  };
+
+  function configureGitHub() {
+    const current = JSON.parse(localStorage.getItem(GH_CONFIG_KEY)) || {};
+    const owner = prompt("GitHub Username / Owner:", current.owner || "");
+    if (!owner) return;
+    const repo = prompt("Repository Name (e.g., my-svg-album):", current.repo || "");
+    if (!repo) return;
+    const token = prompt("Fine-Grained GitHub Token (Contents: Read & Write):", current.token || "");
+    if (!token) return;
+
+    localStorage.setItem(GH_CONFIG_KEY, JSON.stringify({ owner, repo, token }));
+    alert("GitHub credentials saved locally in your browser!");
+  }
+
+  // Helper to commit a file via GitHub Contents API
+  async function commitFileToGitHub(config, path, content, message) {
+    const apiUrl = `https://github.com{config.owner}/${config.repo}/contents/${path}`;
+    const headers = {
+      "Authorization": `Bearer ${config.token}`,
+      "Accept": "application/vnd.github+json",
+      "Content-Type": "application/json"
     };
 
-    function loadState() {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        try { state = JSON.parse(saved); } catch (e) {}
-      }
-      document.getElementById("albumTitle").value = state.title;
-      renderBlocks();
+    // 1. Check if file exists to get its current SHA
+    let sha = undefined;
+    const getRes = await fetch(apiUrl, { headers });
+    if (getRes.ok) {
+      const existing = await getRes.json();
+      sha = existing.sha;
     }
 
-    function saveState() {
-      state.title = document.getElementById("albumTitle").value;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      const status = document.getElementById("saveStatus");
-      status.textContent = "Saved locally • " + new Date().toLocaleTimeString();
+    // 2. Base64 encode UTF-8 safely (handles emojis & special SVG characters)
+    const encodedContent = btoa(unescape(encodeURIComponent(content)));
+
+    // 3. Push update
+    const putRes = await fetch(apiUrl, {
+      method: "PUT",
+      headers,
+      body: JSON.stringify({ message, content: encodedContent, sha })
+    });
+
+    if (!putRes.ok) {
+      const err = await putRes.json();
+      throw new Error(err.message || `Failed to push ${path}`);
+    }
+  }
+
+  async function publishToGitHub() {
+    const config = JSON.parse(localStorage.getItem(GH_CONFIG_KEY));
+    if (!config || !config.token) {
+      alert("Please click 'GitHub Settings' first to connect your repository.");
+      return configureGitHub();
     }
 
-    function addBlock() {
-      state.blocks.push({
-        id: crypto.randomUUID(),
-        label: "Untitled Vector / Custom HTML",
-        code: "<!-- Paste raw <svg>, <style>, or <script> here -->",
-        mode: "html"
-      });
-      saveState();
-      renderBlocks();
+    const btn = document.getElementById("publishBtn");
+    btn.disabled = true;
+    btn.textContent = "Pushing to GitHub...";
+
+    try {
+      const staticHTML = generateStaticGalleryHTML();
+      const jsonBackup = JSON.stringify(state, null, 2);
+      const timestamp = new Date().toISOString().slice(0, 16).replace("T", " ");
+
+      await commitFileToGitHub(config, "public/album.json", jsonBackup, `Update SVG album data (${timestamp})`);
+      await commitFileToGitHub(config, "public/index.html", staticHTML, `Publish SVG gallery (${timestamp})`);
+
+      btn.textContent = "Published! Deploying to Nekoweb...";
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.textContent = "Publish Live to Nekoweb";
+      }, 4000);
+    } catch (err) {
+      alert("GitHub Publish Error: " + err.message);
+      btn.disabled = false;
+      btn.textContent = "Publish Live to Nekoweb";
     }
+  }
 
-    function updateBlock(id, field, value) {
-      const block = state.blocks.find(b => b.id === id);
-      if (!block) return;
-      block[field] = value;
-      saveState();
-      if (field === "mode") renderBlocks();
-    }
+  function generateStaticGalleryHTML() {
+    const cards = state.blocks.map((b, i) => `
+      <article class="svg-card">
+        <div class="card-header">
+          <h2>${b.label}</h2>
+          <span class="badge">#${i + 1}</span>
+        </div>
+        <div class="svg-stage">${b.code}</div>
+        <details>
+          <summary>Inspect Raw Code</summary>
+          <pre><code>${b.code.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</code></pre>
+        </details>
+      </article>`).join("\n");
 
-    function moveBlock(index, dir) {
-      const target = index + dir;
-      if (target < 0 || target >= state.blocks.length) return;
-      const [item] = state.blocks.splice(index, 1);
-      state.blocks.splice(target, 0, item);
-      saveState();
-      renderBlocks();
-    }
-
-    function deleteBlock(id) {
-      if (!confirm("Remove this Custom HTML block?")) return;
-      state.blocks = state.blocks.filter(b => b.id !== id);
-      saveState();
-      renderBlocks();
-    }
-
-    function renderBlocks() {
-      const container = document.getElementById("blocksContainer");
-      container.innerHTML = "";
-
-      state.blocks.forEach((block, idx) => {
-        const wrapper = document.createElement("div");
-        wrapper.className = "wp-block";
-
-        const isHtml = block.mode === "html";
-
-        wrapper.innerHTML = `
-          <div class="block-toolbar">
-            <div class="block-tabs">
-              <span class="block-badge">&lt;/&gt; Custom HTML</span>
-              <button class="tab-btn ${isHtml ? "active" : ""}" onclick="updateBlock('${block.id}', 'mode', 'html')">HTML</button>
-              <button class="tab-btn ${!isHtml ? "active" : ""}" onclick="updateBlock('${block.id}', 'mode', 'preview')">Preview</button>
-            </div>
-            <div class="block-actions">
-              <button class="icon-btn" onclick="moveBlock(${idx}, -1)" title="Move Up">↑</button>
-              <button class="icon-btn" onclick="moveBlock(${idx}, 1)" title="Move Down">↓</button>
-              <button class="icon-btn danger" onclick="deleteBlock('${block.id}')">Remove</button>
-            </div>
-          </div>
-          <input type="text" class="block-title-input" value="${block.label.replace(/"/g, "&quot;")}" placeholder="Item title / caption..." oninput="updateBlock('${block.id}', 'label', this.value)" />
-        `;
-
-        if (isHtml) {
-          const textarea = document.createElement("textarea");
-          textarea.className = "code-input";
-          textarea.value = block.code;
-          textarea.placeholder = "Paste raw SVG or HTML code...";
-          textarea.addEventListener("input", (e) => updateBlock(block.id, "code", e.target.value));
-          wrapper.appendChild(textarea);
-        } else {
-          const preview = document.createElement("div");
-          preview.className = "preview-pane";
-          // Direct injection without wp_kses sanitization
-          preview.innerHTML = block.code;
-          wrapper.appendChild(preview);
-        }
-
-        container.appendChild(wrapper);
-      });
-    }
-
-    // Exports a clean, standalone static HTML album ready for Nekoweb
-    function exportNekowebHTML() {
-      const itemsHTML = state.blocks.map(b => `
-    <article class="svg-card">
-      <h2>${b.label}</h2>
-      <div class="svg-stage">${b.code}</div>
-      <details>
-        <summary>View Raw SVG / HTML Source</summary>
-        <pre><code>${b.code.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</code></pre>
-      </details>
-    </article>`).join("\n");
-
-      const fullHTML = `<!DOCTYPE html>
+    return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -457,7 +381,9 @@
     .container { max-width: 1040px; margin: 0 auto; }
     h1 { text-align: center; margin-bottom: 36px; }
     .svg-card { background: #fff; border: 2px solid #f2c4cf; border-radius: 12px; padding: 24px; margin-bottom: 28px; box-shadow: 0 4px 14px rgba(122,59,70,0.08); }
-    .svg-card h2 { margin-top: 0; font-size: 18px; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .card-header h2 { margin: 0; font-size: 18px; }
+    .badge { background: #fce4ec; color: #9e5f6a; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; }
     .svg-stage { overflow-x: auto; padding: 12px 0; }
     details { margin-top: 14px; font-size: 13px; }
     summary { cursor: pointer; font-weight: 600; color: #9e5f6a; }
@@ -467,51 +393,12 @@
 <body>
   <div class="container">
     <h1>${state.title}</h1>
-    ${itemsHTML}
+    ${cards}
   </div>
 </body>
 </html>`;
+  }
+</script>
 
-      downloadFile("index.html", fullHTML, "text/html");
-    }
-
-    function exportBackupJSON() {
-      downloadFile("svg-album-backup.json", JSON.stringify(state, null, 2), "application/json");
-    }
-
-    function importBackupJSON() {
-      const input = document.createElement("input");
-      input.type = "file";
-      input.accept = ".json";
-      input.onchange = e => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = ev => {
-          try {
-            state = JSON.parse(ev.target.result);
-            saveState();
-            loadState();
-          } catch (err) {
-            alert("Invalid JSON backup file.");
-          }
-        };
-        reader.readAsText(file);
-      };
-      input.click();
-    }
-
-    function downloadFile(filename, content, type) {
-      const blob = new Blob([content], { type });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    loadState();
-  </script>
 </body>
 </html>
