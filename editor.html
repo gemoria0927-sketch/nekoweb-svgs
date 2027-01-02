@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jirai SVG Subfolder Studio (/svgs/)</title>
+  <title>Jirai Multi-Page SVG & Vector Studio</title>
   <style>
     :root {
       --accent: #3858e9;
@@ -51,7 +51,7 @@
 
     .hidden { display: none !important; }
 
-    /* PIN Lock Screen */
+    /* Private PIN Lock Screen */
     .lock-overlay {
       position: fixed;
       inset: 0;
@@ -86,6 +86,9 @@
       font-size: 24px;
     }
 
+    .lock-card h2 { margin: 0 0 8px; font-size: 20px; color: #ffb3c9; }
+    .lock-card p { margin: 0 0 20px; font-size: 13px; color: #b88a99; }
+
     .pin-input {
       width: 100%;
       padding: 12px 14px;
@@ -100,7 +103,14 @@
       margin-bottom: 12px;
     }
 
-    .lock-error { color: #ff6b8b; font-size: 12px; min-height: 18px; margin-bottom: 10px; }
+    .pin-input:focus { border-color: #ff8fb1; }
+
+    .lock-error {
+      color: #ff6b8b;
+      font-size: 12px;
+      min-height: 18px;
+      margin-bottom: 10px;
+    }
 
     /* Top Editor Bar */
     .editor-header {
@@ -148,13 +158,28 @@
       background: var(--surface-alt);
       color: var(--text);
       cursor: pointer;
+      transition: all 0.15s ease;
     }
 
     .btn:hover { border-color: var(--accent); color: var(--accent); }
-    .btn-primary { background: var(--accent); border-color: var(--accent); color: #110a0d; }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #110a0d;
+    }
+
     [data-theme="light"] .btn-primary { color: #ffffff; }
 
-    /* Subfolder Router Bar */
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #110a0d;
+    }
+
+    [data-theme="light"] .btn-primary:hover { color: #ffffff; }
+
+    /* Folder / Page Router Bar */
     .router-bar {
       max-width: 1060px;
       margin: 22px auto 0;
@@ -169,7 +194,12 @@
       gap: 12px;
     }
 
-    .page-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .page-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
 
     .page-tab {
       padding: 6px 12px;
@@ -198,7 +228,7 @@
       border-radius: 99px;
       background: var(--surface-alt);
       border: 1px solid var(--border);
-      color: var(--accent);
+      color: var(--muted);
     }
 
     /* Editor Canvas */
@@ -213,10 +243,22 @@
       min-height: 75vh;
     }
 
-    [data-theme="jirai"] .editor-canvas { border-style: dashed; border-width: 2px; }
+    [data-theme="jirai"] .editor-canvas {
+      border-style: dashed;
+      border-width: 2px;
+    }
+
+    .page-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+      align-items: center;
+    }
 
     .album-title {
-      width: 100%;
+      flex: 1;
+      min-width: 240px;
       background: transparent;
       border: none;
       border-bottom: 1px solid var(--border);
@@ -224,9 +266,10 @@
       font-size: 28px;
       font-weight: 800;
       padding-bottom: 6px;
-      margin-bottom: 24px;
       color: var(--text);
     }
+
+    .album-title:focus { border-bottom-color: var(--accent); }
 
     /* Custom HTML Block */
     .wp-block {
@@ -235,6 +278,12 @@
       margin-bottom: 24px;
       background: var(--surface);
       overflow: hidden;
+      transition: box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .wp-block:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
     }
 
     .block-toolbar {
@@ -249,8 +298,17 @@
       font-size: 13px;
     }
 
-    .block-tabs, .block-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-    .block-badge { font-weight: 700; margin-right: 10px; color: var(--accent); }
+    .block-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .block-badge {
+      font-weight: 700;
+      margin-right: 10px;
+      color: var(--accent);
+    }
 
     .tab-btn {
       padding: 5px 10px;
@@ -263,7 +321,17 @@
       color: var(--muted);
     }
 
-    .tab-btn.active { color: var(--text); border-bottom-color: var(--accent); }
+    .tab-btn.active {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+    }
+
+    .block-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
 
     .move-select {
       background: var(--surface);
@@ -275,6 +343,8 @@
       cursor: pointer;
       outline: none;
     }
+
+    .move-select:hover, .move-select:focus { border-color: var(--accent); }
 
     .icon-btn {
       background: transparent;
@@ -289,34 +359,14 @@
     .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
     .icon-btn.danger:hover { color: #ff5c7c; border-color: #ff5c7c; }
 
-    .block-meta-bar {
-      display: flex;
-      flex-wrap: wrap;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface);
-    }
-
     .block-title-input {
-      flex: 2;
-      min-width: 220px;
+      width: 100%;
       padding: 10px 14px;
-      background: transparent;
+      background: var(--surface);
       color: var(--text);
       border: none;
-      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
       font-size: 14px;
-      font-weight: 600;
-      outline: none;
-    }
-
-    .block-tags-input {
-      flex: 1;
-      min-width: 180px;
-      padding: 10px 14px;
-      background: transparent;
-      color: var(--accent);
-      border: none;
-      font-size: 13px;
       font-weight: 600;
       outline: none;
     }
@@ -347,9 +397,16 @@
       overflow-x: auto;
     }
 
-    .inserter-bar { display: flex; justify-content: center; margin-top: 16px; }
+    .inserter-bar {
+      display: flex;
+      justify-content: center;
+      margin-top: 16px;
+    }
 
     .inserter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       padding: 10px 18px;
       background: var(--accent-soft);
       color: var(--accent);
@@ -359,22 +416,26 @@
       font-weight: 700;
       cursor: pointer;
     }
+
+    .inserter-btn:hover { background: var(--accent); color: #110a0d; }
+    [data-theme="light"] .inserter-btn:hover { color: #ffffff; }
   </style>
 </head>
 <body>
 
-  <!-- PIN Lock Screen -->
+  <!-- Private PIN Lock Screen -->
   <div id="lockOverlay" class="lock-overlay hidden">
     <div class="lock-card">
       <div class="lock-icon">🎀</div>
       <h2>Studio Locked</h2>
-      <p style="font-size:13px;color:#b88a99;margin-bottom:18px;">Enter your PIN to access /svgs/ studio.</p>
-      <input type="password" id="pinInput" class="pin-input" placeholder="••••" onkeydown="if(event.key==='Enter') unlockStudio()" />
+      <p>Enter your private PIN to access the SVG repository editor.</p>
+      <input type="password" id="pinInput" class="pin-input" placeholder="••••" autocomplete="current-password" onkeydown="if(event.key==='Enter') unlockStudio()" />
       <div id="lockError" class="lock-error"></div>
       <button class="btn btn-primary" style="width:100%; padding:11px;" onclick="unlockStudio()">Unlock Studio</button>
     </div>
   </div>
 
+  <!-- Main Editor Workspace -->
   <div id="studioWorkspace">
     <header class="editor-header">
       <div class="header-left">
@@ -388,22 +449,24 @@
         <button class="btn" onclick="configureGitHub()">⚙️ GitHub</button>
         <button class="btn" onclick="pullFromGitHub(true)">↓ Pull Sync</button>
         <button class="btn" onclick="exportCurrentPageHTML()">Download Page</button>
-        <button class="btn btn-primary" id="publishBtn" onclick="publishAllPagesToGitHub()">↑ Publish /svgs/ Site</button>
+        <button class="btn btn-primary" id="publishBtn" onclick="publishAllPagesToGitHub()">↑ Publish All Pages</button>
       </div>
     </header>
 
-    <!-- Subfolder Router Bar (/svgs/...) -->
-    <nav class="router-bar" aria-label="Subfolder Collections">
+    <!-- Multi-Page / Folder Routing Bar -->
+    <nav class="router-bar" aria-label="Collection Folders">
       <div class="page-tabs" id="pageTabsContainer"></div>
       <div style="display:flex; align-items:center; gap:8px;">
-        <span class="route-pill" id="routePreviewPill">Output: public/svgs/index.html</span>
-        <button class="btn" onclick="createNewPage()">+ New Sub-Collection</button>
-        <button class="btn" id="deletePageBtn" onclick="deleteCurrentPage()" title="Delete sub-collection">🗑️</button>
+        <span class="route-pill" id="routePreviewPill">Output: public/index.html</span>
+        <button class="btn" onclick="createNewPage()">+ New Folder / Page</button>
+        <button class="btn" id="deletePageBtn" onclick="deleteCurrentPage()" title="Delete current folder">🗑️</button>
       </div>
     </nav>
 
     <main class="editor-canvas">
-      <input type="text" id="pageTitleInput" class="album-title" placeholder="Collection page title..." oninput="updateCurrentPageTitle(this.value)" />
+      <div class="page-meta-row">
+        <input type="text" id="pageTitleInput" class="album-title" placeholder="Collection page title..." oninput="updateCurrentPageTitle(this.value)" />
+      </div>
       <div id="blocksContainer"></div>
 
       <div class="inserter-bar">
@@ -413,10 +476,12 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "nekoweb_svg_gutenberg_album_v2";
+    const STORAGE_KEY = "nekoweb_svg_multipage_v1";
     const GH_CONFIG_KEY = "nekoweb_gh_config_v1";
     const THEME_KEY = "nekoweb_editor_theme_v1";
     const DIRTY_KEY = "nekoweb_unsaved_local_changes_v1";
+    const PIN_HASH_KEY = "nekoweb_studio_pin_hash_v1";
+    const SESSION_UNLOCK_KEY = "nekoweb_studio_unlocked_v1";
 
     const DEFAULT_SVG = `<svg xmlns="http://w3.org" viewBox="0 0 1000 230" width="100%" height="auto" style="display:block;max-width:1000px;margin:0 auto;overflow:visible;" role="img" aria-label="Jirai Kei Pink Plaid and Lace Bottom Border">
   <defs>
@@ -481,33 +546,130 @@
 </svg>`;
 
     let state = {
-      title: "🎀 Jirai Kei Vector & SVG Repository",
-      blocks: [
-        { id: crypto.randomUUID(), label: "Jirai Kei Pink Plaid & Lace Border", code: DEFAULT_SVG, mode: "preview" }
+      siteName: "🎀 Jirai Vector Vault",
+      activeSlug: "home",
+      pages: [
+        {
+          slug: "home",
+          navLabel: "Home",
+          title: "🎀 Featured Vector & SVG Repository",
+          blocks: [
+            { id: crypto.randomUUID(), label: "Jirai Kei Pink Plaid & Lace Border", code: DEFAULT_SVG, mode: "preview" }
+          ]
+        },
+        {
+          slug: "borders",
+          navLabel: "Borders & Lace",
+          title: "🎀 Decorative Borders & Dividers",
+          blocks: []
+        }
       ]
     };
+
+    /* SHA-256 PIN Lock Screen Logic */
+    async function hashPin(pin) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode("nekoweb_salt_" + pin);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function initLockScreen() {
+      const savedHash = localStorage.getItem(PIN_HASH_KEY);
+      const pinBtn = document.getElementById("pinActionBtn");
+
+      if (!savedHash) {
+        pinBtn.textContent = "🔒 Set PIN";
+        return;
+      }
+
+      pinBtn.textContent = "🔒 Lock Now";
+      const isUnlocked = sessionStorage.getItem(SESSION_UNLOCK_KEY) === "true";
+      if (!isUnlocked) {
+        document.getElementById("lockOverlay").classList.remove("hidden");
+        document.getElementById("studioWorkspace").classList.add("hidden");
+        setTimeout(() => document.getElementById("pinInput").focus(), 50);
+      }
+    }
+
+    async function handlePinButton() {
+      const savedHash = localStorage.getItem(PIN_HASH_KEY);
+      if (!savedHash) {
+        const newPin = prompt("Create a private PIN to lock this editor (leave blank to cancel):");
+        if (!newPin || !newPin.trim()) return;
+        const hashed = await hashPin(newPin.trim());
+        localStorage.setItem(PIN_HASH_KEY, hashed);
+        sessionStorage.setItem(SESSION_UNLOCK_KEY, "true");
+        document.getElementById("pinActionBtn").textContent = "🔒 Lock Now";
+        alert("Private PIN enabled! Click 'Lock Now' anytime or reload the page to test.");
+      } else {
+        const choice = confirm("Lock the studio now?\n\n(Click Cancel if you want to change or remove your PIN.)");
+        if (choice) {
+          sessionStorage.removeItem(SESSION_UNLOCK_KEY);
+          initLockScreen();
+        } else {
+          const reset = confirm("Remove the PIN lock completely?");
+          if (reset) {
+            localStorage.removeItem(PIN_HASH_KEY);
+            sessionStorage.removeItem(SESSION_UNLOCK_KEY);
+            document.getElementById("pinActionBtn").textContent = "🔒 Set PIN";
+            alert("PIN lock removed.");
+          }
+        }
+      }
+    }
+
+    async function unlockStudio() {
+      const input = document.getElementById("pinInput");
+      const errorEl = document.getElementById("lockError");
+      const savedHash = localStorage.getItem(PIN_HASH_KEY);
+
+      const enteredHash = await hashPin(input.value.trim());
+      if (enteredHash === savedHash) {
+        sessionStorage.setItem(SESSION_UNLOCK_KEY, "true");
+        input.value = "";
+        errorEl.textContent = "";
+        document.getElementById("lockOverlay").classList.add("hidden");
+        document.getElementById("studioWorkspace").classList.remove("hidden");
+      } else {
+        errorEl.textContent = "Incorrect PIN. Please try again.";
+        input.value = "";
+        input.focus();
+      }
+    }
+
+    /* Helpers */
+    function getActivePage() {
+      return state.pages.find(p => p.slug === state.activeSlug) || state.pages[0];
+    }
+
+    function getOutputFilePath(slug) {
+      return slug === "home" ? "public/index.html" : `public/${slug}/index.html`;
+    }
+
+    function getPublicUrlPath(slug) {
+      return slug === "home" ? "/" : `/${slug}/`;
+    }
 
     function setStatus(msg) {
       document.getElementById("saveStatus").textContent = msg;
     }
 
-    /* Theme Switcher (Dark Jirai Kei <-> Light WP) */
+    /* Theme Switcher */
     function initTheme() {
-      const savedTheme = localStorage.getItem(THEME_KEY) || "jirai";
-      applyTheme(savedTheme);
+      applyTheme(localStorage.getItem(THEME_KEY) || "jirai");
     }
 
     function toggleTheme() {
-      const current = document.documentElement.getAttribute("data-theme");
-      const next = current === "jirai" ? "light" : "jirai";
+      const next = document.documentElement.getAttribute("data-theme") === "jirai" ? "light" : "jirai";
       localStorage.setItem(THEME_KEY, next);
       applyTheme(next);
     }
 
     function applyTheme(theme) {
       document.documentElement.setAttribute("data-theme", theme);
-      const btn = document.getElementById("themeToggleBtn");
-      btn.textContent = theme === "jirai" ? "☀️ Switch to WP Light" : "🎀 Switch to Jirai Dark";
+      document.getElementById("themeToggleBtn").textContent =
+        theme === "jirai" ? "☀️ Switch to WP Light" : "🎀 Switch to Jirai Dark";
     }
 
     /* Automatic SVG ID Scoping */
@@ -515,47 +677,76 @@
       const ids = new Set();
       const idRegex = /\bid\s*=\s*["']([^"']+)["']/gi;
       let match;
-      while ((match = idRegex.exec(rawHtml)) !== null) {
-        ids.add(match[1]);
-      }
-
+      while ((match = idRegex.exec(rawHtml)) !== null) ids.add(match[1]);
       if (ids.size === 0) return rawHtml;
 
       let scoped = rawHtml;
       ids.forEach(oldId => {
         const escaped = oldId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
         const newId = `${prefix}_${oldId}`;
-
         scoped = scoped.replace(new RegExp(`(\\bid\\s*=\\s*["'])${escaped}(["'])`, "g"), `$1${newId}$2`);
         scoped = scoped.replace(new RegExp(`(url\\(\\s*["']?#)${escaped}(["']?\\s*\\))`, "g"), `$1${newId}$2`);
         scoped = scoped.replace(new RegExp(`((?:xlink:)?href\\s*=\\s*["']#)${escaped}(["'])`, "g"), `$1${newId}$2`);
       });
-
       return scoped;
     }
 
-    function loadLocalState() {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        try { state = JSON.parse(saved); } catch (e) {}
-      }
-      document.getElementById("albumTitle").value = state.title;
-      renderBlocks();
+    /* Multi-Page Routing Controls */
+    function switchPage(slug) {
+      state.activeSlug = slug;
+      saveState(false);
+      renderAll();
     }
 
-    function saveState(markDirty = true) {
-      state.title = document.getElementById("albumTitle").value;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      if (markDirty) {
-        localStorage.setItem(DIRTY_KEY, "true");
-        setStatus("Unsaved draft • " + new Date().toLocaleTimeString());
-      } else {
-        localStorage.removeItem(DIRTY_KEY);
+    function createNewPage() {
+      const navLabel = prompt("Navigation Tab Name (e.g., Badges, Dividers, Shrines):");
+      if (!navLabel) return;
+
+      const defaultSlug = navLabel.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      const slug = prompt("Folder Slug for URL (e.g., badges -> /badges/):", defaultSlug);
+      if (!slug) return;
+
+      const cleanSlug = slug.toLowerCase().trim().replace(/[^a-z0-9-_]/g, "");
+      if (!cleanSlug || state.pages.some(p => p.slug === cleanSlug)) {
+        alert("Invalid or duplicate folder slug.");
+        return;
       }
+
+      state.pages.push({
+        slug: cleanSlug,
+        navLabel: navLabel.trim(),
+        title: `🎀 ${navLabel.trim()} Collection`,
+        blocks: []
+      });
+      state.activeSlug = cleanSlug;
+      saveState(true);
+      renderAll();
     }
 
+    function deleteCurrentPage() {
+      const page = getActivePage();
+      if (page.slug === "home") {
+        alert("The root 'home' page (public/index.html) cannot be deleted.");
+        return;
+      }
+      if (!confirm(`Delete folder "/${page.slug}/" and all its SVG blocks?`)) return;
+
+      state.pages = state.pages.filter(p => p.slug !== page.slug);
+      state.activeSlug = "home";
+      saveState(true);
+      renderAll();
+    }
+
+    function updateCurrentPageTitle(val) {
+      const page = getActivePage();
+      page.title = val;
+      saveState(true);
+    }
+
+    /* Block CRUD + Cross-Folder Migration */
     function addBlock() {
-      state.blocks.push({
+      const page = getActivePage();
+      page.blocks.push({
         id: crypto.randomUUID(),
         label: "Untitled Vector / Custom HTML",
         code: "<!-- Paste raw <svg>, <style>, or <script> here -->",
@@ -566,7 +757,8 @@
     }
 
     function updateBlock(id, field, value) {
-      const block = state.blocks.find(b => b.id === id);
+      const page = getActivePage();
+      const block = page.blocks.find(b => b.id === id);
       if (!block) return;
       block[field] = value;
       saveState(field !== "mode");
@@ -574,29 +766,80 @@
     }
 
     function moveBlock(index, dir) {
+      const page = getActivePage();
       const target = index + dir;
-      if (target < 0 || target >= state.blocks.length) return;
-      const [item] = state.blocks.splice(index, 1);
-      state.blocks.splice(target, 0, item);
+      if (target < 0 || target >= page.blocks.length) return;
+      const [item] = page.blocks.splice(index, 1);
+      page.blocks.splice(target, 0, item);
       saveState(true);
       renderBlocks();
+    }
+
+    function moveBlockToFolder(blockId, targetSlug) {
+      if (!targetSlug) return;
+      const sourcePage = getActivePage();
+      const targetPage = state.pages.find(p => p.slug === targetSlug);
+      if (!targetPage || sourcePage.slug === targetSlug) return;
+
+      const idx = sourcePage.blocks.findIndex(b => b.id === blockId);
+      if (idx === -1) return;
+
+      const [movedBlock] = sourcePage.blocks.splice(idx, 1);
+      targetPage.blocks.push(movedBlock);
+
+      saveState(true);
+      renderAll();
+      setStatus(`Moved "${movedBlock.label}" → 📁 ${targetPage.navLabel}`);
     }
 
     function deleteBlock(id) {
       if (!confirm("Remove this block?")) return;
-      state.blocks = state.blocks.filter(b => b.id !== id);
+      const page = getActivePage();
+      page.blocks = page.blocks.filter(b => b.id !== id);
       saveState(true);
       renderBlocks();
     }
 
+    /* Rendering UI */
+    function renderAll() {
+      renderRouterBar();
+      const page = getActivePage();
+      document.getElementById("pageTitleInput").value = page.title;
+      document.getElementById("routePreviewPill").textContent = `Output: ${getOutputFilePath(page.slug)}`;
+      document.getElementById("deletePageBtn").style.display = page.slug === "home" ? "none" : "inline-block";
+      renderBlocks();
+    }
+
+    function renderRouterBar() {
+      const container = document.getElementById("pageTabsContainer");
+      container.innerHTML = "";
+      state.pages.forEach(p => {
+        const btn = document.createElement("button");
+        btn.className = `page-tab ${p.slug === state.activeSlug ? "active" : ""}`;
+        btn.innerHTML = `📁 ${p.navLabel} <span style="opacity:0.65;font-size:11px;">(${p.blocks.length})</span>`;
+        btn.onclick = () => switchPage(p.slug);
+        container.appendChild(btn);
+      });
+    }
+
     function renderBlocks() {
+      const page = getActivePage();
       const container = document.getElementById("blocksContainer");
       container.innerHTML = "";
 
-      state.blocks.forEach((block, idx) => {
+      const otherFolders = state.pages.filter(p => p.slug !== page.slug);
+
+      page.blocks.forEach((block, idx) => {
         const wrapper = document.createElement("div");
         wrapper.className = "wp-block";
         const isHtml = block.mode === "html";
+
+        const moveDropdownHTML = otherFolders.length > 0
+          ? `<select class="move-select" onchange="moveBlockToFolder('${block.id}', this.value)" title="Move block to another folder">
+              <option value="">Move to folder...</option>
+              ${otherFolders.map(f => `<option value="${f.slug}">📁 ${f.navLabel}</option>`).join("")}
+            </select>`
+          : "";
 
         wrapper.innerHTML = `
           <div class="block-toolbar">
@@ -606,6 +849,7 @@
               <button class="tab-btn ${!isHtml ? "active" : ""}" onclick="updateBlock('${block.id}', 'mode', 'preview')">Preview</button>
             </div>
             <div class="block-actions">
+              ${moveDropdownHTML}
               <button class="icon-btn" onclick="moveBlock(${idx}, -1)" title="Move Up">↑</button>
               <button class="icon-btn" onclick="moveBlock(${idx}, 1)" title="Move Down">↓</button>
               <button class="icon-btn danger" onclick="deleteBlock('${block.id}')">Remove</button>
@@ -624,18 +868,25 @@
         } else {
           const preview = document.createElement("div");
           preview.className = "preview-pane";
-          preview.innerHTML = scopeSvgIds(block.code, `blk_${idx}`);
+          preview.innerHTML = scopeSvgIds(block.code, `${page.slug}_blk_${idx}`);
           wrapper.appendChild(preview);
         }
 
         container.appendChild(wrapper);
       });
+
+      renderRouterBar();
     }
 
-    /* Generates Public Static Gallery HTML */
-    function generateStaticGalleryHTML() {
-      const cards = state.blocks.map((b, i) => {
-        const scopedRender = scopeSvgIds(b.code, `svg_${i}`);
+    /* Static HTML Generator with Per-Card Light/Dark Stage Switcher */
+    function generatePageHTML(targetPage) {
+      const navLinks = state.pages.map(p => {
+        const isCurrent = p.slug === targetPage.slug;
+        return `<a href="${getPublicUrlPath(p.slug)}" class="nav-link ${isCurrent ? "active" : ""}">${p.navLabel}</a>`;
+      }).join("\n      ");
+
+      const cards = targetPage.blocks.map((b, i) => {
+        const scopedRender = scopeSvgIds(b.code, `${targetPage.slug}_svg_${i}`);
         const escapedRaw = b.code
           .replace(/&/g, "&amp;")
           .replace(/</g, "&lt;")
@@ -647,10 +898,11 @@
         <h2>${b.label}</h2>
         <div class="header-actions">
           <span class="badge">#${i + 1}</span>
+          <button class="stage-btn" onclick="toggleCardStage(this)">☀️ Light Stage</button>
           <button class="copy-btn" onclick="copySvgCode(this)">📋 Copy SVG Code</button>
         </div>
       </div>
-      <div class="svg-stage">${scopedRender}</div>
+      <div class="svg-stage dark-stage">${scopedRender}</div>
       <details>
         <summary>View Raw Source Code</summary>
         <pre><code class="raw-source">${escapedRaw}</code></pre>
@@ -663,30 +915,102 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${state.title}</title>
+  <title>${targetPage.title}</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; background: #140c10; color: #ffeaf1; margin: 0; padding: 40px 20px; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #140c10; color: #ffeaf1; margin: 0; padding: 0 20px 60px; }
+    .site-nav {
+      max-width: 1040px;
+      margin: 0 auto 32px;
+      padding: 18px 0;
+      border-bottom: 2px dashed #4a2533;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .nav-link {
+      text-decoration: none;
+      color: #ffb3c9;
+      background: #1e1217;
+      border: 1px solid #4a2533;
+      padding: 7px 16px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .nav-link:hover, .nav-link.active {
+      background: #ff8fb1;
+      color: #140c10;
+      border-color: #ff8fb1;
+    }
     .container { max-width: 1040px; margin: 0 auto; }
     h1 { text-align: center; margin-bottom: 36px; color: #ff9ebb; letter-spacing: 0.5px; }
     .svg-card { background: #1e1217; border: 2px dashed #5e2f41; border-radius: 14px; padding: 24px; margin-bottom: 28px; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.4); }
     .card-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
     .card-header h2 { margin: 0; font-size: 18px; color: #ffd4e2; }
-    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .badge { background: #2f1922; color: #ff9ebb; border: 1px solid #5e2f41; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; }
-    .copy-btn { background: #ff8fb1; color: #140c10; border: none; padding: 6px 14px; border-radius: 99px; font-size: 12px; font-weight: 700; cursor: pointer; transition: transform 0.1s ease, background 0.15s ease; }
-    .copy-btn:hover { background: #ffb5cc; transform: translateY(-1px); }
-    .svg-stage { overflow-x: auto; padding: 16px; background: #26171d; border-radius: 10px; }
+    .stage-btn {
+      background: #2f1922;
+      color: #ffd4e2;
+      border: 1px solid #5e2f41;
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .stage-btn:hover { border-color: #ff8fb1; color: #ff8fb1; }
+    .copy-btn { background: #ff8fb1; color: #140c10; border: none; padding: 6px 14px; border-radius: 99px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .copy-btn:hover { background: #ffb5cc; }
+    .svg-stage {
+      overflow-x: auto;
+      padding: 20px;
+      border-radius: 10px;
+      transition: background-color 0.2s ease;
+    }
+    .svg-stage.dark-stage {
+      background-color: #26171d;
+    }
+    .svg-stage.light-stage {
+      background-color: #fff7f9;
+      background-image: linear-gradient(45deg, #fcebf0 25%, transparent 25%),
+                        linear-gradient(-45deg, #fcebf0 25%, transparent 25%),
+                        linear-gradient(45deg, transparent 75%, #fcebf0 75%),
+                        linear-gradient(-45deg, transparent 75%, #fcebf0 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    }
     details { margin-top: 14px; font-size: 13px; }
     summary { cursor: pointer; font-weight: 600; color: #ff9ebb; }
     pre { background: #0e080b; color: #ffd6e4; padding: 14px; border: 1px solid #452230; border-radius: 8px; overflow-x: auto; font-size: 12px; line-height: 1.5; }
   </style>
 </head>
 <body>
+  <nav class="site-nav">
+      ${navLinks}
+  </nav>
   <div class="container">
-    <h1>${state.title}</h1>
-    ${cards}
+    <h1>${targetPage.title}</h1>
+    ${cards || '<p style="text-align:center;color:#b88a99;">No vectors added to this collection yet.</p>'}
   </div>
   <script>
+    function toggleCardStage(btn) {
+      const card = btn.closest('.svg-card');
+      const stage = card.querySelector('.svg-stage');
+      const isDark = stage.classList.contains('dark-stage');
+      if (isDark) {
+        stage.classList.remove('dark-stage');
+        stage.classList.add('light-stage');
+        btn.textContent = '🌙 Dark Stage';
+      } else {
+        stage.classList.remove('light-stage');
+        stage.classList.add('dark-stage');
+        btn.textContent = '☀️ Light Stage';
+      }
+    }
+
     function copySvgCode(btn) {
       const card = btn.closest('.svg-card');
       const codeText = card.querySelector('.raw-source').textContent;
@@ -701,17 +1025,39 @@
 </html>`;
     }
 
-    function exportNekowebHTML() {
-      const blob = new Blob([generateStaticGalleryHTML()], { type: "text/html" });
+    function exportCurrentPageHTML() {
+      const page = getActivePage();
+      const blob = new Blob([generatePageHTML(page)], { type: "text/html" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "index.html";
+      a.download = page.slug === "home" ? "index.html" : `${page.slug}-index.html`;
       a.click();
       URL.revokeObjectURL(url);
     }
 
-    /* GitHub Auto-Sync & Publish */
+    /* Local Storage & GitHub Sync */
+    function loadLocalState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (parsed.pages && Array.isArray(parsed.pages)) state = parsed;
+        } catch (e) {}
+      }
+      renderAll();
+    }
+
+    function saveState(markDirty = true) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (markDirty) {
+        localStorage.setItem(DIRTY_KEY, "true");
+        setStatus("Unsaved draft • " + new Date().toLocaleTimeString());
+      } else {
+        localStorage.removeItem(DIRTY_KEY);
+      }
+    }
+
     function configureGitHub() {
       const current = JSON.parse(localStorage.getItem(GH_CONFIG_KEY)) || {};
       const owner = prompt("GitHub Username / Owner:", current.owner || "");
@@ -722,7 +1068,6 @@
       if (!token) return;
 
       localStorage.setItem(GH_CONFIG_KEY, JSON.stringify({ owner, repo, token }));
-      alert("GitHub settings saved! Syncing from repo now...");
       pullFromGitHub(true);
     }
 
@@ -733,125 +1078,138 @@
         return;
       }
 
-      setStatus("Checking GitHub for updates...");
-
+      setStatus("Syncing with GitHub...");
       try {
         const apiUrl = `https://github.com{config.owner}/${config.repo}/contents/public/album.json`;
         const res = await fetch(apiUrl, {
           cache: "no-store",
-          headers: {
-            "Authorization": `Bearer ${config.token}`,
-            "Accept": "application/vnd.github+json"
-          }
+          headers: { "Authorization": `Bearer ${config.token}`, "Accept": "application/vnd.github+json" }
         });
 
         if (res.status === 404) {
-          setStatus("No remote album.json yet (ready for first publish)");
+          setStatus("Ready for initial publish");
           return;
         }
-
-        if (!res.ok) throw new Error(`GitHub HTTP ${res.status}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
         const data = await res.json();
         const decoded = decodeURIComponent(escape(atob(data.content.replace(/\n/g, ""))));
         const remoteState = JSON.parse(decoded);
 
-        const localJson = JSON.stringify(state);
-        const remoteJson = JSON.stringify(remoteState);
+        if (!remoteState.pages) return;
 
-        if (localJson === remoteJson) {
+        if (JSON.stringify(state) === JSON.stringify(remoteState)) {
           localStorage.removeItem(DIRTY_KEY);
           setStatus("✓ Synced with GitHub");
           return;
         }
 
         const hasUnsavedLocal = localStorage.getItem(DIRTY_KEY) === "true";
-
-        // On silent startup: auto-apply if no unsaved local edits; prompt if there are unsaved edits
         if (!isManual && hasUnsavedLocal) {
-          const overwrite = confirm(
-            "GitHub has a newer version of album.json, but you also have unsaved local edits.\n\nClick OK to load the GitHub version, or Cancel to keep your local draft."
-          );
-          if (!overwrite) {
-            setStatus("Kept unsaved local draft");
+          if (!confirm("GitHub has newer changes, but you have unsaved local edits. Overwrite local draft?")) {
+            setStatus("Kept local draft");
             return;
           }
         }
 
         state = remoteState;
         saveState(false);
-        document.getElementById("albumTitle").value = state.title;
-        renderBlocks();
+        renderAll();
         setStatus("✓ Loaded latest from GitHub • " + new Date().toLocaleTimeString());
-
-        if (isManual) alert("Synced latest album from GitHub!");
+        if (isManual) alert("Synced all folders from GitHub!");
       } catch (err) {
         setStatus("Offline / Sync skipped");
         if (isManual) alert("Pull Sync Error: " + err.message);
       }
     }
 
-    async function commitFileToGitHub(config, path, content, message) {
-      const apiUrl = `https://github.com{config.owner}/${config.repo}/contents/${path}`;
+    /* Atomic Single-Commit Multi-File Push via Git Trees API */
+    async function publishAllPagesToGitHub() {
+      const config = JSON.parse(localStorage.getItem(GH_CONFIG_KEY));
+      if (!config || !config.token) return configureGitHub();
+
+      const btn = document.getElementById("publishBtn");
+      btn.disabled = true;
+      btn.textContent = "Publishing all folders...";
+      setStatus("Building multi-page commit...");
+
+      const baseUrl = `https://github.com{config.owner}/${config.repo}`;
       const headers = {
         "Authorization": `Bearer ${config.token}`,
         "Accept": "application/vnd.github+json",
         "Content-Type": "application/json"
       };
 
-      let sha = undefined;
-      const getRes = await fetch(apiUrl, { cache: "no-store", headers });
-      if (getRes.ok) {
-        const existing = await getRes.json();
-        sha = existing.sha;
-      }
-
-      const encodedContent = btoa(unescape(encodeURIComponent(content)));
-      const putRes = await fetch(apiUrl, {
-        method: "PUT",
-        headers,
-        body: JSON.stringify({ message, content: encodedContent, sha })
-      });
-
-      if (!putRes.ok) {
-        const err = await putRes.json();
-        throw new Error(err.message || `Failed to push ${path}`);
-      }
-    }
-
-    async function publishToGitHub() {
-      const config = JSON.parse(localStorage.getItem(GH_CONFIG_KEY));
-      if (!config || !config.token) return configureGitHub();
-
-      const btn = document.getElementById("publishBtn");
-      btn.disabled = true;
-      btn.textContent = "Pushing...";
-      setStatus("Pushing to GitHub...");
-
       try {
-        const staticHTML = generateStaticGalleryHTML();
-        const jsonBackup = JSON.stringify(state, null, 2);
-        const timestamp = new Date().toISOString().slice(0, 16).replace("T", " ");
+        const refRes = await fetch(`${baseUrl}/git/ref/heads/main`, { cache: "no-store", headers });
+        if (!refRes.ok) throw new Error("Could not read 'main' branch. Make sure your repo has an initial commit.");
+        const refData = await refRes.json();
+        const latestCommitSha = refData.object.sha;
 
-        await commitFileToGitHub(config, "public/album.json", jsonBackup, `Update album data (${timestamp})`);
-        await commitFileToGitHub(config, "public/index.html", staticHTML, `Publish SVG gallery (${timestamp})`);
+        const commitRes = await fetch(`${baseUrl}/git/commits/${latestCommitSha}`, { cache: "no-store", headers });
+        const commitData = await commitRes.json();
+        const baseTreeSha = commitData.tree.sha;
+
+        const filesToCommit = [
+          { path: "public/album.json", content: JSON.stringify(state, null, 2) },
+          ...state.pages.map(page => ({
+            path: getOutputFilePath(page.slug),
+            content: generatePageHTML(page)
+          }))
+        ];
+
+        const treeEntries = await Promise.all(filesToCommit.map(async file => {
+          const blobRes = await fetch(`${baseUrl}/git/blobs`, {
+            method: "POST",
+            headers,
+            body: JSON.stringify({ content: file.content, encoding: "utf-8" })
+          });
+          const blobData = await blobRes.json();
+          return { path: file.path, mode: "100644", type: "blob", sha: blobData.sha };
+        }));
+
+        const newTreeRes = await fetch(`${baseUrl}/git/trees`, {
+          method: "POST",
+          headers,
+          body: JSON.stringify({ base_tree: baseTreeSha, tree: treeEntries })
+        });
+        const newTreeData = await newTreeRes.json();
+
+        const timestamp = new Date().toISOString().slice(0, 16).replace("T", " ");
+        const newCommitRes = await fetch(`${baseUrl}/git/commits`, {
+          method: "POST",
+          headers,
+          body: JSON.stringify({
+            message: `Publish ${state.pages.length} SVG folder(s) (${timestamp})`,
+            tree: newTreeData.sha,
+            parents: [latestCommitSha]
+          })
+        });
+        const newCommitData = await newCommitRes.json();
+
+        const updateRefRes = await fetch(`${baseUrl}/git/refs/heads/main`, {
+          method: "PATCH",
+          headers,
+          body: JSON.stringify({ sha: newCommitData.sha })
+        });
+        if (!updateRefRes.ok) throw new Error("Failed to update main branch reference.");
 
         saveState(false);
-        setStatus("✓ Published & synced • " + new Date().toLocaleTimeString());
-        btn.textContent = "✓ Published to Nekoweb!";
+        setStatus(`✓ Published ${state.pages.length} pages • ` + new Date().toLocaleTimeString());
+        btn.textContent = "✓ All Folders Live!";
         setTimeout(() => {
           btn.disabled = false;
-          btn.textContent = "↑ Publish to Nekoweb";
+          btn.textContent = "↑ Publish All Pages";
         }, 3500);
       } catch (err) {
         setStatus("Publish failed");
-        alert("Publish Error: " + err.message);
+        alert("Multi-Page Publish Error: " + err.message);
         btn.disabled = false;
-        btn.textContent = "↑ Publish to Nekoweb";
+        btn.textContent = "↑ Publish All Pages";
       }
     }
 
-    // Startup sequence: Theme -> Instant local render -> Silent background GitHub sync
+    initLockScreen();
     initTheme();
     loadLocalState();
     pullFromGitHub(false);
